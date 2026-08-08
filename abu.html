@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Event Registration</title>
+  <style>
+    /* Reset and Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 600px;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #333333;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    /* Form Layout Layouts */
+    .field {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .row .field {
+      flex: 1;
+    }
+
+    /* Specific City/State/Zip sizing ratios */
+    .row .field.city { flex: 2; }
+    .row .field.state { flex: 1.5; }
+    .row .field.zip { flex: 1.2; }
+
+    /* Form Inputs styling */
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #666666;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      font-size: 15px;
+      color: #333333;
+      background-color: #fafafa;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #007bff;
+      background-color: #ffffff;
+      outline: none;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+    }
+
+    /* Submit Button styling */
+    .submit-button {
+      width: 100%;
+      padding: 14px;
+      background-color: #007bff;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      margin-top: 10px;
+    }
+
+    .submit-button:hover {
+      background-color: #0056b3;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 480px) {
+      .row {
+        flex-direction: column;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Online Event Registration</h1>
+
+    <form id="registrationForm" action="#" method="post">
+      <!-- First Name and Last Name -->
+      <div class="row">
+        <div class="field">
+          <label for="fname">First Name</label>
+          <input
+            type="text"
+            id="fname"
+            name="first_name"
+            placeholder="First Name"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="lname">Last Name</label>
+          <input
+            type="text"
+            id="lname"
+            name="last_name"
+            placeholder="Last Name"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- Email Address -->
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Email Address"
+          required
+        />
+      </div>
+
+      <!-- Address Line 1 -->
+      <div class="field">
+        <label for="address1">Address Line 1</label>
+        <input
+          type="text"
+          id="address1"
+          name="address_line_1"
+          placeholder="Address Line 1"
+          required
+        />
+      </div>
+
+      <!-- Address Line 2 -->
+      <div class="field">
+        <label for="address2">Address Line 2</label>
+        <input
+          type="text"
+          id="address2"
+          name="address_line_2"
+          placeholder="Address Line 2"
+        />
+      </div>
+
+      <!-- City, State, and Zip Code -->
+      <div class="row">
+        <div class="field city">
+          <label for="city">City</label>
+          <input
+            type="text"
+            id="city"
+            name="city"
+            placeholder="City"
+            required
+          />
+        </div>
+
+        <div class="field state">
+          <label for="state">State</label>
+          <select id="state" name="state" required>
+            <option value="" disabled selected>State</option>
+            <option value="alabama">Alabama</option>
+            <option value="alaska">Alaska</option>
+            <option value="california">California</option>
+            <option value="florida">Florida</option>
+            <option value="new-york">New York</option>
+            <option value="texas">Texas</option>
+            <option value="washington">Washington</option>
+          </select>
+        </div>
+
+        <div class="field zip">
+          <label for="zip">Zip Code</label>
+          <input
+            type="text"
+            id="zip"
+            name="zip_code"
+            placeholder="Zip Code"
+            pattern="[0-9]{5}"
+            title="Five-digit zip code only"
+            required
+          />
+        </div>
+      </div>
+
+      <button class="submit-button" type="submit">
+        Register
+      </button>
+    </form>
+  </div>
+
+  <!-- Optional JavaScript Submission Handler -->
+  <script>
+    document.getElementById('registrationForm').addEventListener('submit', function(event) {
+      event.preventDefault(); 
+      alert('Registration submitted successfully!');
+    });
+  </script>
+
+</body>
+</html>
